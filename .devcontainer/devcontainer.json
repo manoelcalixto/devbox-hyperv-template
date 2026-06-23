@@ -1,0 +1,19 @@
+{
+  "name": "General Devbox",
+  "dockerComposeFile": ["../compose.yaml"],
+  "service": "devbox",
+  "workspaceFolder": "/workspaces",
+  "remoteUser": "vscode",
+  "overrideCommand": false,
+  "shutdownAction": "none",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "eamodio.gitlens",
+        "esbenp.prettier-vscode",
+        "ms-azuretools.vscode-docker",
+        "ms-python.python"
+      ]
+    }
+  }
+}

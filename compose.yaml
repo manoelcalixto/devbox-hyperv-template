@@ -1,0 +1,33 @@
+name: general-devbox
+
+services:
+  devbox:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: general-devbox:latest
+    container_name: general-devbox
+    hostname: devbox
+    init: true
+    tty: true
+    stdin_open: true
+    working_dir: /workspaces
+    command: sleep infinity
+    environment:
+      TZ: America/Fortaleza
+      SHELL: /usr/bin/zsh
+    volumes:
+      - devbox-home:/home/vscode
+      - devbox-workspaces:/workspaces
+      - devbox-cache:/home/vscode/.cache
+      # Optional host identity mounts. Uncomment only if allowed by your company.
+      # - ${USERPROFILE}/.gitconfig:/home/vscode/.gitconfig:ro
+      # - ${USERPROFILE}/.ssh:/home/vscode/.ssh:ro
+
+volumes:
+  devbox-home:
+    name: general-devbox-home
+  devbox-workspaces:
+    name: general-devbox-workspaces
+  devbox-cache:
+    name: general-devbox-cache
